@@ -134,7 +134,6 @@ BadUSB:BLE HID键盘注入，支持Ducky Script(SD:/BadUSB_script.txt)
 
 指令：string：、DELAY：、ENTER、TAB、ESC、GUI、CTRL、ALT
 
-
 4.3 防御
 防御模式：淫乱模式监测deauth/Disassoc带、蜂鸣器报警+计数
 4.4 网络工具
