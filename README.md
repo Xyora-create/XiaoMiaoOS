@@ -1,14 +1,14 @@
-XiaoMiaoOS项目进度全览本文档供开发使用，包含完整项目状态、架构、已修复 bug 清单、已知问题和待办事项。
-最后更新：2026-08-16|当前版本：v2.1.3|固件大小：1，393，568bytes(闪存70.6%)
+XiaoMiaoOS项目进度全览本文档供开发使用,包含完整项目状态、架构、已修复 bug 清单、已知问题和待办事项。
+最后更新：2026-08-16|当前版本：v2.1.3|固件大小：1,393,568bytes(闪存70.6%)
 
 1. 项目概述
-XiaoMiaoOS是一款基于ESP32的手持渗透测试设备固件，风格参考ESP32掠夺者/布鲁斯.运行在自定义硬件上(ESP32+ST7735128x160TFT+6按键+SD卡+蜂鸣器），提供WiFi/BLE侦察、攻击、防御、网络工具、WebUI管理等功能.
+XiaoMiaoOS是一款基于ESP32的手持渗透测试设备固件,风格参考ESP32掠夺者/布鲁斯.运行在自定义硬件上(ESP32+ST7735128x160TFT+6按键+SD卡+蜂鸣器）,提供WiFi/BLE侦察、攻击、防御、网络工具、WebUI管理等功能.
 
-设备通过ZeroTermux(安卓上的Termux)作为中继服务器，实现远程命令执行和固件OTA更新.
+设备通过ZeroTermux(安卓上的Termux)作为中继服务器,实现远程命令执行和固件OTA更新.
 
 2.硬件配置
-MCU:ESP32(ESP32-dev，4MB闪存)
-屏幕：ST7735128x160(SPI，旋转90°)
+MCU:ESP32(ESP32-dev,4MB闪存)
+屏幕：ST7735128x160(SPI,旋转90°)
 按键：6个(UP/DOWN/LEFT/RIGHT/A/B)
 SD卡：SPI接口
 蜂鸣器：GPIO14(LEDC PWM)
@@ -67,7 +67,7 @@ uint32_t g_packets_sent；//发送的攻击包数
 uint32_t g_beacons_sent；//发送的beacon数
 uint32_t g_ble_spam_cnt；//BLE spam计数
 
-//AP配置(非静态的，供终端.cpp引用)
+//AP配置(非静态的,供终端.cpp引用)
 char g_web_ap_ssid[33]="XiaoMiao-CFG"；
 char g_web_ap_pass[33]="xiaomiao123"；
 uint8_t g_web_ap_ch=1；
@@ -75,21 +75,21 @@ uint8_t g_web_ap_max_cli=8；
 bool g_web_ap_hidden=false；
 
 //STA凭据(家庭WiFi)
-char g_st_ssid[33]="ye"；//←硬编码，应改为NVS持久化
+char g_st_ssid[33]="ye"；//←硬编码,应改为NVS持久化
 char g_sta_pass[33]= "82813269";
 
 //ota更新url(通过nvs持久化)
 char g_update_url[256];
 
 //sd卡状态
-XiaoMiaoOS项目进度全览本文档供开发使用，包含完整项目状态、架构、已修复 bug 清单、已知问题和待办事项。
-XiaoMiaoOS是一款基于ESP32的手持渗透测试设备固件，风格参考ESP32掠夺者/布鲁斯.运行在自定义硬件上(ESP32+ST7735128x160TFT+6按键+SD卡+蜂鸣器），提供WiFi/BLE侦察、攻击、防御、网络工具、WebUI管理等功能.
-设备通过ZeroTermux(安卓上的Termux)作为中继服务器，实现远程命令执行和固件OTA更新.
+XiaoMiaoOS项目进度全览本文档供开发使用,包含完整项目状态、架构、已修复 bug 清单、已知问题和待办事项。
+XiaoMiaoOS是一款基于ESP32的手持渗透测试设备固件,风格参考ESP32掠夺者/布鲁斯.运行在自定义硬件上(ESP32+ST7735128x160TFT+6按键+SD卡+蜂鸣器）,提供WiFi/BLE侦察、攻击、防御、网络工具、WebUI管理等功能.
+设备通过ZeroTermux(安卓上的Termux)作为中继服务器,实现远程命令执行和固件OTA更新.
 按键：6个(UP/DOWN/LEFT/RIGHT/A/B)
 PG_MENU主菜单导航
 PG_RECON_WIFI WiFi扫描+详情查看
 PG_RECON_BLE BLE扫描
-PG_RECON_WARD Wardrive(GPS记录，需硬件支持）
+PG_RECON_WARD Wardrive(GPS记录,需硬件支持）
 PG_attk_deauth deauth攻击
 PG_attk_BEACON信标垃圾邮件
 PG_attk_PORTAL邪恶门户(强制门户)
@@ -107,7 +107,7 @@ PG_SYS_TIME时间/NTP设置
 PG_SYS_BRIGHT亮度调节
 PG_SYS_BUZZER蜂鸣器开关
 PG_SYS_REBOOT重启
-设备通过ZeroTermux(安卓上的Termux)作为中继服务器，实现远程命令执行和固件OTA更新.
+设备通过ZeroTermux(安卓上的Termux)作为中继服务器,实现远程命令执行和固件OTA更新.
 重要硬件约束：TFT_RST(GPIO19)与SD_MISO(GPIO19)共用同一引脚.SD卡初始化会导致TFT复位(白屏闪烁).所有使用SD的功能在初始化后必须调用TFT_restore()恢复显示。
 1.serial初始化(115200)
 2.按钮_init()
@@ -122,15 +122,15 @@ PG_SYS_REBOOT重启
 9.menu_init()→PG_LOCK
 4. 功能清单
 4.1 侦察
-WiFi扫描：扫描附近AP，显示SSID/BSSID/信道/RSSI/加密类型，可选中查看详情
-BLE Scan:NimBLE被动扫描30秒，显示设备名/RSSI
+WiFi扫描：扫描附近AP,显示SSID/BSSID/信道/RSSI/加密类型,可选中查看详情
+BLE Scan:NimBLE被动扫描30秒,显示设备名/RSSI
 Wardrive:GPS记录(需硬件gps模块)
 4.2 攻击
-deauth：发送802.11deauth帧，断开目标WiFi连接
+deauth：发送802.11deauth帧,断开目标WiFi连接
 信标垃圾邮件：广播大量伪造SSID的灯塔帧
 邪恶门：捕鱼门钓鱼(dns劫持+web表格)
 BLE垃圾邮件：BLE广播垃圾包
-BadUSB:BLE HID键盘注入，支持Ducky Script(SD:/BadUSB_script.txt)
+BadUSB:BLE HID键盘注入,支持Ducky Script(SD:/BadUSB_script.txt)
 
 指令：string：、DELAY：、ENTER、TAB、ESC、GUI、CTRL、ALT
 
@@ -141,11 +141,11 @@ BadUSB:BLE HID键盘注入，支持Ducky Script(SD:/BadUSB_script.txt)
 主机扫描：ARP扫描局域网存活主机
 TCP探测：TCP端口探测
 Traffic Monitor：实时流量监控(RX/TX包计数)
-端口扫描：终端portscan<互联网协议>[开始] [结束]，最多 100 端口
+端口扫描：终端portscan<互联网协议>[开始] [结束],最多 100 端口
 4.5 系统功能
 SD 文件浏览器：浏览/查看/删除文件
-WebUI:AP模式+Web服务器(端口80)，Neo暗黑主题设计
-telnet终端：端口23，远程命令执行
+WebUI:AP模式+Web服务器(端口80),Neo暗黑主题设计
+telnet终端：端口23,远程命令执行
 NTP时间同步：终端ntpdate
 亮度调节、蜂鸣器开关、重启
 4.6WebUI功能
@@ -200,7 +200,7 @@ sysinfo系统信息
 4.9 开机自动检查更新 (v2.1.3 新增)
 WiFi连接成功→
 请求g_update_url获取version.json→
-解析最新版本，与FW_VERSION比较→
+解析最新版本,与FW_VERSION比较→
 有新版本 →
     显示：版本号/代号/日期/大小/更新日志(最多5条) →
 用户选择：A：立即更新/B：跳过→
@@ -222,7 +222,7 @@ version.json固件版本清单
 固件/*.bin固件二进制文件(v2.0.0~v2.1.3)
 5.3 自动启动
 Termux：引导：手机开机时自动启动start_all.sh
-.bashrc：每次打开终端检测服务是否运行，未运行则启动
+.bashrc：每次打开终端检测服务是否运行,未运行则启动
 6. 构建配置
 6.1platformio.ini
 [env：小苗]
@@ -291,7 +291,7 @@ v2.0.0 ~ v2.0.5
 基础功能开发（WiFi/BLE 扫描、攻击、菜单、TFT 显示）
 8. 已修复 Bug 完整清单 (v2.1.3)
 高危 (16 个)
-开机白屏闪烁 — SD/WiFi 初始化在开机动画后执行，SPI 冲突重置 TFT
+开机白屏闪烁 — SD/WiFi 初始化在开机动画后执行,SPI 冲突重置 TFT
 BadUSB getInputReport 空指针崩溃 — 未检查返回值
 BadUSB GUI/CTRL/ALT 空命令越界 — k[0] 访问空字符串
 boot_check_update WiFiClientSecure 内存泄漏 — new 后未 delete
@@ -324,14 +324,14 @@ WiFi 扫描结果字段名不匹配（rssi→r, channel→ch）
 检查更新 JSON 路径错误（d.latest → d.latest.version）
 电池电压分压注释错误
 9. 已知未修复问题（低优先级）
-以下问题在代码审计中发现但尚未修复，优先级较低：
+以下问题在代码审计中发现但尚未修复,优先级较低：
 
 代码质量
-G_sta_ssid/g_sta_pass硬编码在源代码中，应改为NVS持久化
-g_cfg（亮度/时区/蜂鸣器等）不从 NVS 加载，重启丢失
+G_sta_ssid/g_sta_pass硬编码在源代码中,应改为NVS持久化
+g_cfg（亮度/时区/蜂鸣器等）不从 NVS 加载,重启丢失
 config.h中存在重复宏定义(BZR_PIN/蜂鸣器_PIN等)
 PG_NET_TELNET/PG_NET_SSH枚举值未使用（死代码）
-setup()中pinMode(BZR_PIN，OUTPUT)与buzer_init()的LEDC配置冲突
+setup()中pinMode(BZR_PIN,OUTPUT)与buzer_init()的LEDC配置冲突
 安全
 /api/文件/上传路径遍历漏洞（未过滤../）
 /api/check_update直接透过远程JSON未校验
@@ -341,9 +341,9 @@ attk_portal()退出后WiFi模式不恢复
 sys_webui()退出后WiFi模式不恢复
 /api/wifi_scan在WebUI运行中切换WiFi模式导致AP中断
 menu.cpp 向上导航可选中分类标题
-Recon_wifi()扫描期间AP关闭，telnet客户端断开
+Recon_wifi()扫描期间AP关闭,telnet客户端断开
 硬件
-TFT_RST与SD_MISO共用GPIO19（硬件设计缺陷，软件层通过TFT_restore()缓解）
+TFT_RST与SD_MISO共用GPIO19（硬件设计缺陷,软件层通过TFT_restore()缓解）
 temp_PIN与BAT_PIN共用GPIO39
 10. 待办事项
 短期
@@ -375,8 +375,8 @@ Python:3.10(用于WebDAV服务器和发布脚本)
 编译验证
 CD/workspace/esp32_Xiaomiao&&PlatformIO run2>&1|tail-5
 #预期输出:
-内存数：17.5%(57，500字节)RAM:17.5%(57，500bytes)
-flash:70.6%(1，387，789字节)flash:70.6%(1，387，789bytes)
+内存数：17.5%(57,500字节)RAM:17.5%(57,500bytes)
+flash:70.6%(1,387,789字节)flash:70.6%(1,387,789bytes)
 #=========================[成功]耗时约17秒 ========================= =========================[成功]耗时约17秒=========================
 12. 关键代码位置索引 关键代码位置索引
 功能	文件	大致行号
@@ -406,13 +406,13 @@ CMD_wget()terminal.cpp297
 状态栏screen.cpp230
 TFT_restore()screen.cpp~70
 13. 接手指南 接手指南
-如果你是接手此项目的 AI，请按以下步骤开始：
+如果你是接手此项目的 AI,请按以下步骤开始：
 
 阅读本文档了解项目全貌
 编译验证：CD/workspace/esp32_Xiaomiao&&PlatformIO run
 阅读 config.h了解硬件引脚和全局变量
 **阅读main.cpp的setup()和loop()**了解主流程
-注意GPIO19冲突：TFT_RST和SD_MISO共用，所有SD操作后必须TFT_restore()
+注意GPIO19冲突：TFT_RST和SD_MISO共用,所有SD操作后必须TFT_restore()
 注意volatile:g_traffic_rx、g_traffic_tx、g_packets_blocked在中断回调中写入
 注意WiFi模式恢复：任何切换WiFi模式的操作(扫描/连接)都必须保存并恢复之前的模式
 注意https：所有http请求必根据URL scheme选择WiFiClient或WiFiClientSecure
